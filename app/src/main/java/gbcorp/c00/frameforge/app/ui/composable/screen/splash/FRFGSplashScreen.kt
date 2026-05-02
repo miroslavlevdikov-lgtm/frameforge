@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -18,8 +19,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -28,10 +29,10 @@ import coil3.compose.AsyncImage
 import kotlinx.coroutines.delay
 import org.koin.androidx.compose.koinViewModel
 import gbcorp.c00.frameforge.app.R
-import gbcorp.c00.frameforge.app.ui.theme.BackgroundWhite
-import gbcorp.c00.frameforge.app.ui.theme.BlueAccent
-import gbcorp.c00.frameforge.app.ui.theme.NavyDeep
-import gbcorp.c00.frameforge.app.ui.theme.NavySurface
+import gbcorp.c00.frameforge.app.ui.theme.EmeraldDeep
+import gbcorp.c00.frameforge.app.ui.theme.ForestDark
+import gbcorp.c00.frameforge.app.ui.theme.ForestSurface
+import gbcorp.c00.frameforge.app.ui.theme.MintBackground
 import gbcorp.c00.frameforge.app.ui.viewmodel.SPRBTSplashVM
 
 @Composable
@@ -43,45 +44,52 @@ fun SplashScreen(
 ) {
     val onboardedState by viewModel.onboardedState.collectAsStateWithLifecycle()
     val alpha = remember { Animatable(0f) }
-    val scale = remember { Animatable(0.8f) }
+    val scale = remember { Animatable(0.75f) }
 
     LaunchedEffect(Unit) {
-        alpha.animateTo(1f, animationSpec = tween(800))
-        scale.animateTo(1f, animationSpec = tween(800))
+        alpha.animateTo(1f, animationSpec = tween(900))
+        scale.animateTo(1f, animationSpec = tween(900))
     }
     LaunchedEffect(onboardedState) {
-        delay(1500)
+        delay(1600)
         if (onboardedState) onNavigateToHomeScreen() else onNavigateToOnboarding()
     }
 
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(NavyDeep, NavySurface))),
+            .background(ForestDark),
         contentAlignment = Alignment.Center,
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            AsyncImage(
-                model = R.drawable.app_icon_big,
-                contentDescription = stringResource(R.string.app_name),
+            Box(
                 modifier = Modifier
-                    .size(120.dp)
+                    .size(128.dp)
                     .alpha(alpha.value)
-                    .scale(scale.value),
-            )
-            Spacer(modifier = Modifier.height(24.dp))
+                    .scale(scale.value)
+                    .clip(RoundedCornerShape(28.dp))
+                    .background(EmeraldDeep),
+                contentAlignment = Alignment.Center
+            ) {
+                AsyncImage(
+                    model = R.drawable.icon,
+                    contentDescription = stringResource(R.string.app_name),
+                    modifier = Modifier.size(96.dp),
+                )
+            }
+            Spacer(modifier = Modifier.height(28.dp))
             Text(
                 text = stringResource(R.string.app_name),
                 style = MaterialTheme.typography.headlineMedium.copy(
-                    fontWeight = FontWeight.Bold,
-                    color = BackgroundWhite
+                    fontWeight = FontWeight.ExtraBold,
+                    color = MintBackground
                 ),
                 modifier = Modifier.alpha(alpha.value),
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "IT Consulting & Strategy",
-                style = MaterialTheme.typography.bodyMedium.copy(color = BlueAccent),
+                text = "Technology Consulting & Solutions",
+                style = MaterialTheme.typography.bodyMedium.copy(color = EmeraldDeep),
                 modifier = Modifier.alpha(alpha.value),
             )
         }

@@ -1,6 +1,5 @@
 package gbcorp.c00.frameforge.app.data.model
 
-import androidx.annotation.DrawableRes
 import java.time.LocalTime
 
 data class ServiceModel(
@@ -11,5 +10,5 @@ data class ServiceModel(
     val category: String,
     val durationMinutes: Int = 90,
     val features: List<String> = emptyList(),
-    @DrawableRes val imageRes: Int,
+    val imageUrl: String,
 )

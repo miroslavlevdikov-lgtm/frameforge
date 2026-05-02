@@ -2,14 +2,14 @@ package gbcorp.c00.frameforge.app.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-val NavyDeep = Color(0xFF0A0E27)
-val NavySurface = Color(0xFF141830)
-val BlueAccent = Color(0xFF2563EB)
-val BlueLight = Color(0xFF3B82F6)
-val BackgroundWhite = Color(0xFFFFFFFF)
-val SurfaceAlt = Color(0xFFF8FAFC)
-val DarkSlate = Color(0xFF1E293B)
-val MutedSlate = Color(0xFF64748B)
-val LightBorder = Color(0xFFE2E8F0)
+val EmeraldDeep = Color(0xFF1C6E5A)
+val EmeraldMid = Color(0xFF2E8B72)
+val MintBackground = Color(0xFFEFF7F4)
+val MintSurface = Color(0xFFDEEEE8)
+val ForestDark = Color(0xFF0D3B2F)
+val ForestSurface = Color(0xFF1A4D3F)
+val SlateBody = Color(0xFF1E3830)
+val MutedTeal = Color(0xFF7A9E93)
+val TealBorder = Color(0xFFBDD9D1)
 val ErrorRed = Color(0xFFEF4444)
 val SuccessGreen = Color(0xFF22C55E)

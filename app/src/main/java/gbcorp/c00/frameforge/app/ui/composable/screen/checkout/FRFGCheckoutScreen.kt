@@ -7,6 +7,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -22,8 +24,8 @@ import org.koin.androidx.compose.koinViewModel
 import gbcorp.c00.frameforge.app.R
 import gbcorp.c00.frameforge.app.data.entity.FRFGBookingEntity
 import gbcorp.c00.frameforge.app.ui.state.FRFGDataUiState
-import gbcorp.c00.frameforge.app.ui.theme.BlueAccent
-import gbcorp.c00.frameforge.app.ui.theme.BackgroundWhite
+import gbcorp.c00.frameforge.app.ui.theme.EmeraldDeep
+import gbcorp.c00.frameforge.app.ui.theme.MintBackground
 import gbcorp.c00.frameforge.app.ui.viewmodel.FRFGCheckoutViewModel
 
 @Composable
@@ -58,27 +60,37 @@ private fun CheckoutContent(
     onEmailChanged: (String) -> Unit, onPlaceBookingButtonClick: () -> Unit,
 ) {
     Column(modifier = modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).verticalScroll(rememberScrollState()).padding(20.dp)) {
-        Text("Book a Consultation", style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold, color = BlueAccent))
+        Text("Schedule a Consultation", style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.ExtraBold, color = EmeraldDeep))
         Spacer(modifier = Modifier.height(6.dp))
-        Text("Enter your details and our IT consultant will reach out to confirm your session.",
+        Text("Provide your contact details and our specialist will follow up to confirm your engagement window.",
             style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurfaceVariant))
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(28.dp))
         CheckoutTextField(input = customerFirstName, onInputChange = onFirstNameChanged, labelText = stringResource(R.string.checkout_text_field_first_name),
             modifier = Modifier.fillMaxWidth(), keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next))
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(14.dp))
         CheckoutTextField(input = customerLastName, onInputChange = onLastNameChanged, labelText = stringResource(R.string.checkout_text_field_last_name),
             modifier = Modifier.fillMaxWidth(), keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next))
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(14.dp))
         CheckoutTextField(input = customerEmail, onInputChange = onEmailChanged, labelText = stringResource(R.string.checkout_text_field_email),
             modifier = Modifier.fillMaxWidth(), isError = isEmailInvalid,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Done),
             keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() }))
-        if (isEmailInvalid) Text("Please enter a valid email", style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.error), modifier = Modifier.padding(top = 4.dp))
-        Spacer(modifier = Modifier.height(28.dp))
-        Button(onClick = onPlaceBookingButtonClick, enabled = isButtonEnabled, modifier = Modifier.fillMaxWidth().height(52.dp),
-            shape = RoundedCornerShape(26.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = BlueAccent, contentColor = BackgroundWhite, disabledContainerColor = MaterialTheme.colorScheme.outline, disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant)) {
-            Text(stringResource(R.string.button_confirm_booking_text), style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold))
+        if (isEmailInvalid) Text("Please enter a valid email address", style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.error), modifier = Modifier.padding(top = 4.dp))
+        Spacer(modifier = Modifier.height(32.dp))
+        FilledTonalButton(
+            onClick = onPlaceBookingButtonClick, enabled = isButtonEnabled,
+            modifier = Modifier.fillMaxWidth().height(54.dp),
+            shape = RoundedCornerShape(50),
+            colors = ButtonDefaults.filledTonalButtonColors(
+                containerColor = EmeraldDeep,
+                contentColor = MintBackground,
+                disabledContainerColor = MaterialTheme.colorScheme.outline,
+                disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        ) {
+            Icon(Icons.Rounded.CheckCircle, contentDescription = null, modifier = Modifier.size(20.dp))
+            Spacer(modifier = Modifier.width(8.dp))
+            Text(stringResource(R.string.button_confirm_booking_text), style = MaterialTheme.typography.labelLarge)
         }
     }
 }
@@ -92,9 +104,10 @@ fun CheckoutTextField(
     OutlinedTextField(value = input, onValueChange = onInputChange, modifier = modifier, enabled = enabled,
         label = { Text(text = labelText, style = MaterialTheme.typography.titleSmall) },
         isError = isError, keyboardOptions = keyboardOptions, keyboardActions = keyboardActions, singleLine = true,
+        shape = RoundedCornerShape(16.dp),
         colors = OutlinedTextFieldDefaults.colors(
             focusedTextColor = MaterialTheme.colorScheme.onSurface, unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
-            focusedBorderColor = BlueAccent, unfocusedBorderColor = MaterialTheme.colorScheme.outline,
-            focusedLabelColor = BlueAccent, unfocusedLabelColor = MaterialTheme.colorScheme.onSurfaceVariant, cursorColor = BlueAccent,
+            focusedBorderColor = EmeraldDeep, unfocusedBorderColor = MaterialTheme.colorScheme.outline,
+            focusedLabelColor = EmeraldDeep, unfocusedLabelColor = MaterialTheme.colorScheme.onSurfaceVariant, cursorColor = EmeraldDeep,
         ))
 }

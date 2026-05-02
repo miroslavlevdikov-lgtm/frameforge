@@ -14,14 +14,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Card
+import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
@@ -52,8 +52,9 @@ import gbcorp.c00.frameforge.app.data.model.ServiceModel
 import gbcorp.c00.frameforge.app.ui.composable.shared.SPRBTContentWrapper
 import gbcorp.c00.frameforge.app.ui.composable.shared.SPRBTEmptyView
 import gbcorp.c00.frameforge.app.ui.state.FRFGDataUiState
-import gbcorp.c00.frameforge.app.ui.theme.BlueAccent
-import gbcorp.c00.frameforge.app.ui.theme.NavyDeep
+import gbcorp.c00.frameforge.app.ui.theme.EmeraldDeep
+import gbcorp.c00.frameforge.app.ui.theme.ForestDark
+import gbcorp.c00.frameforge.app.ui.theme.MintBackground
 import gbcorp.c00.frameforge.app.ui.viewmodel.FRFGServiceViewModel
 
 @Composable
@@ -83,7 +84,7 @@ private fun HomeContent(
         dataState = servicesState,
         dataPopulated = {
             val services = (servicesState as FRFGDataUiState.Populated).data
-            val featured = services.take(4)
+            val featured = services.take(3)
             val categories = services.map { it.category }.distinct()
             val filtered =
                 if (selectedCategory == null) services else services.filter { it.category == selectedCategory }
@@ -92,7 +93,7 @@ private fun HomeContent(
                 val pagerState = rememberPagerState(pageCount = { featured.size })
                 LaunchedEffect(Unit) {
                     while (true) {
-                        delay(4000)
+                        delay(4500)
                         pagerState.animateScrollToPage((pagerState.currentPage + 1) % featured.size)
                     }
                 }
@@ -101,7 +102,7 @@ private fun HomeContent(
                         state = pagerState,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(220.dp)
+                            .height(240.dp)
                     ) { page ->
                         val svc = featured[page]
                         Box(
@@ -109,7 +110,7 @@ private fun HomeContent(
                                 .fillMaxSize()
                                 .clickable { onNavigateToServiceDetails(svc.id) }) {
                             AsyncImage(
-                                model = svc.imageRes,
+                                model = svc.imageUrl,
                                 contentDescription = svc.name,
                                 contentScale = ContentScale.Crop,
                                 modifier = Modifier.fillMaxSize()
@@ -121,7 +122,7 @@ private fun HomeContent(
                                         Brush.verticalGradient(
                                             listOf(
                                                 Color.Transparent,
-                                                NavyDeep.copy(alpha = 0.88f)
+                                                ForestDark.copy(alpha = 0.92f)
                                             )
                                         )
                                     )
@@ -129,19 +130,32 @@ private fun HomeContent(
                             Column(
                                 modifier = Modifier
                                     .align(Alignment.BottomStart)
-                                    .padding(16.dp)
+                                    .padding(20.dp)
                             ) {
+                                Box(
+                                    modifier = Modifier
+                                        .clip(RoundedCornerShape(4.dp))
+                                        .background(EmeraldDeep.copy(alpha = 0.85f))
+                                        .padding(horizontal = 10.dp, vertical = 4.dp)
+                                ) {
+                                    Text(
+                                        svc.category,
+                                        style = MaterialTheme.typography.labelSmall.copy(color = MintBackground)
+                                    )
+                                }
+                                Spacer(modifier = Modifier.height(6.dp))
                                 Text(
                                     svc.name,
-                                    style = MaterialTheme.typography.titleMedium.copy(
+                                    style = MaterialTheme.typography.titleLarge.copy(
                                         color = Color.White,
                                         fontWeight = FontWeight.Bold
                                     ),
-                                    maxLines = 1
+                                    maxLines = 2
                                 )
+                                Spacer(modifier = Modifier.height(2.dp))
                                 Text(
                                     "From £${"%.0f".format(svc.price)}",
-                                    style = MaterialTheme.typography.bodySmall.copy(color = BlueAccent)
+                                    style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.secondaryContainer)
                                 )
                             }
                         }
@@ -149,19 +163,18 @@ private fun HomeContent(
                     Row(
                         modifier = Modifier
                             .align(Alignment.BottomCenter)
-                            .padding(bottom = 8.dp),
+                            .padding(bottom = 10.dp),
                         horizontalArrangement = Arrangement.Center
                     ) {
                         repeat(featured.size) { i ->
                             Box(
                                 modifier = Modifier
-                                    .padding(2.dp)
-                                    .size(if (pagerState.currentPage == i) 8.dp else 6.dp)
-                                    .clip(CircleShape)
+                                    .padding(horizontal = 3.dp)
+                                    .width(if (pagerState.currentPage == i) 20.dp else 6.dp)
+                                    .height(6.dp)
+                                    .clip(RoundedCornerShape(3.dp))
                                     .background(
-                                        if (pagerState.currentPage == i) BlueAccent else Color.White.copy(
-                                            alpha = 0.5f
-                                        )
+                                        if (pagerState.currentPage == i) EmeraldDeep else Color.White.copy(alpha = 0.5f)
                                     )
                             )
                         }
@@ -176,9 +189,9 @@ private fun HomeContent(
                         FilterChip(
                             selected = selectedCategory == null,
                             onClick = { selectedCategory = null },
-                            label = { Text("All") },
+                            label = { Text("All Services") },
                             colors = FilterChipDefaults.filterChipColors(
-                                selectedContainerColor = BlueAccent,
+                                selectedContainerColor = EmeraldDeep,
                                 selectedLabelColor = Color.White
                             )
                         )
@@ -191,7 +204,7 @@ private fun HomeContent(
                             },
                             label = { Text(cat) },
                             colors = FilterChipDefaults.filterChipColors(
-                                selectedContainerColor = BlueAccent,
+                                selectedContainerColor = EmeraldDeep,
                                 selectedLabelColor = Color.White
                             )
                         )
@@ -200,7 +213,7 @@ private fun HomeContent(
 
                 LazyColumn(
                     contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                    verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
                     items(filtered) { service ->
                         ServiceCard(
@@ -221,63 +234,68 @@ private fun HomeContent(
 
 @Composable
 private fun ServiceCard(service: ServiceModel, onClick: () -> Unit) {
-    Card(
+    ElevatedCard(
         onClick = onClick,
-        shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+        shape = RoundedCornerShape(20.dp),
+        colors = CardDefaults.elevatedCardColors(containerColor = MaterialTheme.colorScheme.surface),
+        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 3.dp),
+        modifier = Modifier.fillMaxWidth()
     ) {
-        Row(modifier = Modifier.fillMaxWidth()) {
-            AsyncImage(
-                model = service.imageRes,
-                contentDescription = service.name,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier
-                    .size(110.dp)
-                    .clip(RoundedCornerShape(topStart = 12.dp, bottomStart = 12.dp))
-            )
-            Column(modifier = Modifier
-                .padding(12.dp)
-                .weight(1f)) {
+        Column {
+            Box {
+                AsyncImage(
+                    model = service.imageUrl,
+                    contentDescription = service.name,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(180.dp)
+                        .clip(RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp))
+                )
                 Box(
                     modifier = Modifier
-                        .clip(RoundedCornerShape(4.dp))
-                        .background(BlueAccent.copy(alpha = 0.12f))
-                        .padding(horizontal = 8.dp, vertical = 3.dp)
+                        .padding(12.dp)
+                        .clip(RoundedCornerShape(6.dp))
+                        .background(EmeraldDeep.copy(alpha = 0.9f))
+                        .padding(horizontal = 10.dp, vertical = 4.dp)
+                        .align(Alignment.TopStart)
                 ) {
                     Text(
                         service.category,
-                        style = MaterialTheme.typography.labelSmall.copy(color = BlueAccent)
+                        style = MaterialTheme.typography.labelSmall.copy(color = MintBackground)
                     )
                 }
-                Spacer(modifier = Modifier.height(4.dp))
+            }
+            Column(
+                modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 16.dp)
+            ) {
                 Text(
                     service.name,
-                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
-                Spacer(modifier = Modifier.height(4.dp))
+                Spacer(modifier = Modifier.height(6.dp))
                 Text(
                     service.description,
                     style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
-                    maxLines = 2,
+                    maxLines = 3,
                     overflow = TextOverflow.Ellipsis
                 )
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(12.dp))
                 Row(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Text(
                         "From £${"%.0f".format(service.price)}",
-                        style = MaterialTheme.typography.bodySmall.copy(
+                        style = MaterialTheme.typography.bodyMedium.copy(
                             fontWeight = FontWeight.Bold,
-                            color = BlueAccent
+                            color = EmeraldDeep
                         )
                     )
                     Text(
-                        "${service.durationMinutes} min",
+                        "${service.durationMinutes} min session",
                         style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
                     )
                 }

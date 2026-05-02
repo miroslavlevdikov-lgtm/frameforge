@@ -4,28 +4,30 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 
-private val SpiritbeColorScheme = lightColorScheme(
-    primary = BlueAccent,
-    onPrimary = BackgroundWhite,
-    primaryContainer = BlueLight.copy(alpha = 0.15f),
-    onPrimaryContainer = NavyDeep,
-    secondary = NavyDeep,
-    onSecondary = BackgroundWhite,
-    background = BackgroundWhite,
-    onBackground = DarkSlate,
-    surface = SurfaceAlt,
-    onSurface = DarkSlate,
-    surfaceVariant = SurfaceAlt,
-    onSurfaceVariant = MutedSlate,
-    outline = LightBorder,
+private val FrameForgeColorScheme = lightColorScheme(
+    primary = EmeraldDeep,
+    onPrimary = MintBackground,
+    primaryContainer = MintSurface,
+    onPrimaryContainer = ForestDark,
+    secondary = EmeraldMid,
+    onSecondary = MintBackground,
+    secondaryContainer = MintSurface,
+    onSecondaryContainer = ForestDark,
+    background = MintBackground,
+    onBackground = SlateBody,
+    surface = MintBackground,
+    onSurface = SlateBody,
+    surfaceVariant = MintSurface,
+    onSurfaceVariant = MutedTeal,
+    outline = TealBorder,
     error = ErrorRed,
-    onError = BackgroundWhite,
+    onError = MintBackground,
 )
 
 @Composable
 fun ServiceAppSPRBTTheme(content: @Composable () -> Unit) {
     MaterialTheme(
-        colorScheme = SpiritbeColorScheme,
+        colorScheme = FrameForgeColorScheme,
         typography = Typography,
         content = content,
     )

@@ -3,9 +3,9 @@ package gbcorp.c00.frameforge.app.ui.composable.approot
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Book
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.rounded.DateRange
+import androidx.compose.material.icons.rounded.Home
+import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
@@ -25,17 +25,17 @@ import kotlin.reflect.KClass
 private val navigationItems: List<BottomNavItem> = listOf(
     BottomNavItem(
         titleRes = R.string.bottom_bar_nav_item_home_title,
-        icon = Icons.Default.Home,
+        icon = Icons.Rounded.Home,
         route = NavRoute.Home
     ),
     BottomNavItem(
         titleRes = R.string.bottom_bar_nav_item_bookings_title,
-        icon = Icons.Default.Book,
+        icon = Icons.Rounded.DateRange,
         route = NavRoute.Bookings
     ),
     BottomNavItem(
         titleRes = R.string.bottom_bar_nav_item_settings_title,
-        icon = Icons.Default.Settings,
+        icon = Icons.Rounded.Settings,
         route = NavRoute.Settings
     ),
 )

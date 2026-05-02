@@ -10,12 +10,16 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material3.Button
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.Schedule
+import androidx.compose.material.icons.rounded.TrendingUp
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -38,8 +42,8 @@ import gbcorp.c00.frameforge.app.data.model.ServiceModel
 import gbcorp.c00.frameforge.app.ui.composable.shared.SPRBTContentWrapper
 import gbcorp.c00.frameforge.app.ui.composable.shared.SPRBTEmptyView
 import gbcorp.c00.frameforge.app.ui.state.FRFGDataUiState
-import gbcorp.c00.frameforge.app.ui.theme.BackgroundWhite
-import gbcorp.c00.frameforge.app.ui.theme.BlueAccent
+import gbcorp.c00.frameforge.app.ui.theme.EmeraldDeep
+import gbcorp.c00.frameforge.app.ui.theme.MintBackground
 import gbcorp.c00.frameforge.app.ui.viewmodel.FRFGServiceDetailsViewModel
 
 @Composable
@@ -92,97 +96,134 @@ private fun ServicesDetailsPopulated(
             .verticalScroll(rememberScrollState())
     ) {
         AsyncImage(
-            model = service.imageRes,
+            model = service.imageUrl,
             contentDescription = service.name,
             contentScale = ContentScale.Crop,
             modifier = Modifier
                 .fillMaxWidth()
-                .height(280.dp)
-                .clip(RoundedCornerShape(bottomStart = 24.dp, bottomEnd = 24.dp))
+                .height(260.dp)
+                .clip(RoundedCornerShape(bottomStart = 32.dp, bottomEnd = 32.dp))
         )
         Column(modifier = Modifier.padding(20.dp)) {
             Box(
                 modifier = Modifier
-                    .clip(RoundedCornerShape(6.dp))
-                    .background(BlueAccent.copy(alpha = 0.12f))
-                    .padding(horizontal = 12.dp, vertical = 5.dp)
+                    .clip(RoundedCornerShape(8.dp))
+                    .background(EmeraldDeep.copy(alpha = 0.12f))
+                    .padding(horizontal = 14.dp, vertical = 6.dp)
             ) {
                 Text(
                     service.category,
-                    style = MaterialTheme.typography.labelMedium.copy(
-                        color = BlueAccent,
+                    style = MaterialTheme.typography.labelLarge.copy(
+                        color = EmeraldDeep,
                         fontWeight = FontWeight.SemiBold
                     )
                 )
             }
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(12.dp))
             Text(
                 service.name,
-                style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold)
+                style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.ExtraBold)
             )
-            Spacer(modifier = Modifier.height(8.dp))
-            Row {
+            Spacer(modifier = Modifier.height(10.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    modifier = Modifier
+                        .size(32.dp)
+                        .clip(CircleShape)
+                        .background(MaterialTheme.colorScheme.primaryContainer),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        Icons.Rounded.TrendingUp,
+                        null,
+                        tint = EmeraldDeep,
+                        modifier = Modifier.size(18.dp)
+                    )
+                }
+                Spacer(modifier = Modifier.width(8.dp))
                 Text(
                     "From £${"%.0f".format(service.price)}",
                     style = MaterialTheme.typography.titleMedium.copy(
-                        color = BlueAccent,
+                        color = EmeraldDeep,
                         fontWeight = FontWeight.Bold
                     )
                 )
+                Spacer(modifier = Modifier.width(16.dp))
+                Box(
+                    modifier = Modifier
+                        .size(32.dp)
+                        .clip(CircleShape)
+                        .background(MaterialTheme.colorScheme.primaryContainer),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        Icons.Rounded.Schedule,
+                        null,
+                        tint = EmeraldDeep,
+                        modifier = Modifier.size(18.dp)
+                    )
+                }
+                Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    "  ·  ${service.durationMinutes} min",
+                    "${service.durationMinutes} min",
                     style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
                 )
             }
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(18.dp))
             Text(
                 service.description,
                 style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
             )
             if (service.features.isNotEmpty()) {
-                Spacer(modifier = Modifier.height(20.dp))
+                Spacer(modifier = Modifier.height(22.dp))
                 Text(
-                    "What's Included",
+                    "Engagement Scope",
                     style = MaterialTheme.typography.titleMedium.copy(
                         fontWeight = FontWeight.Bold,
-                        color = BlueAccent
+                        color = EmeraldDeep
                     )
                 )
-                Spacer(modifier = Modifier.height(10.dp))
+                Spacer(modifier = Modifier.height(12.dp))
                 service.features.forEach { feature ->
                     Row(
-                        modifier = Modifier.padding(vertical = 4.dp),
+                        modifier = Modifier.padding(vertical = 5.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(
-                            Icons.Default.CheckCircle,
+                            Icons.Rounded.CheckCircle,
                             null,
-                            tint = BlueAccent,
-                            modifier = Modifier.size(18.dp)
+                            tint = EmeraldDeep,
+                            modifier = Modifier.size(20.dp)
                         )
                         Text(
                             feature,
                             style = MaterialTheme.typography.bodyMedium,
-                            modifier = Modifier.padding(start = 10.dp)
+                            modifier = Modifier.padding(start = 12.dp)
                         )
                     }
                 }
             }
-            Spacer(modifier = Modifier.height(28.dp))
-            Button(
+            Spacer(modifier = Modifier.height(32.dp))
+            FilledTonalButton(
                 onClick = { onNavigateToCheckout(service.id) },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(52.dp),
-                shape = RoundedCornerShape(26.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = BlueAccent,
-                    contentColor = BackgroundWhite
+                    .height(54.dp),
+                shape = RoundedCornerShape(50),
+                colors = ButtonDefaults.filledTonalButtonColors(
+                    containerColor = EmeraldDeep,
+                    contentColor = MintBackground
                 ),
             ) {
+                Icon(
+                    Icons.Rounded.Schedule,
+                    contentDescription = null,
+                    modifier = Modifier.size(20.dp)
+                )
+                Spacer(modifier = Modifier.width(8.dp))
                 Text(
                     stringResource(R.string.button_book_consultation_text),
-                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
+                    style = MaterialTheme.typography.labelLarge
                 )
             }
         }
